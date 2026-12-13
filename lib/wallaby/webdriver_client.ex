@@ -429,7 +429,7 @@ defmodule Wallaby.WebdriverClient do
     end
   end
 
-  defp execute_cdp(session, command, params \\ %{}) do
+  defp execute_cdp(session, command, params) do
     request_params = %{
       cmd: command,
       params: params
