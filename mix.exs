@@ -4,7 +4,6 @@ defmodule Wallaby.Mixfile do
   @source_url "https://github.com/elixir-wallaby/wallaby"
   @version "0.30.12"
   @drivers ~w(selenium chrome)
-  @selected_driver System.get_env("WALLABY_DRIVER")
   @maintainers ["Mitchell Hanberg"]
 
   def project do
@@ -22,7 +21,7 @@ defmodule Wallaby.Mixfile do
 
       # Custom testing
       aliases: ["test.all": ["test", "test.drivers"], "test.drivers": &test_drivers/1],
-      test_paths: test_paths(@selected_driver),
+      test_paths: test_paths(System.get_env("WALLABY_DRIVER")),
       dialyzer: dialyzer()
     ]
   end
